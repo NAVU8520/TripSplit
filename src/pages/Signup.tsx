@@ -50,7 +50,11 @@ const Signup: React.FC = () => {
             await api.post('/auth/signup', { email, password, name: fullName });
             navigate('/email-verification', { state: { email } });
         } catch (err: any) {
-            setError(err.response?.data?.error || 'Signup failed. Please try again.');
+            setError(
+                err.response?.data?.error ||
+                `Signup failed: ${err.message}. API: ${import.meta.env.VITE_API_URL}`
+            );
+            console.error('Signup Error Details:', err);
         } finally {
             setLoading(false);
         }
@@ -166,8 +170,8 @@ const Signup: React.FC = () => {
                                     onChange={(e) => setConfirmPassword(e.target.value)}
                                     placeholder="••••••••"
                                     className={`w-full pl-10 pr-4 py-3 rounded-lg border ${confirmPassword && !passwordsMatch
-                                            ? 'border-red-300 focus:ring-red-500'
-                                            : 'border-gray-300 focus:ring-blue-500'
+                                        ? 'border-red-300 focus:ring-red-500'
+                                        : 'border-gray-300 focus:ring-blue-500'
                                         } focus:border-transparent outline-none transition-all`}
                                     required
                                 />
